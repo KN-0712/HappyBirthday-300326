@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="intro-active" data-youtube-url="https://www.youtube.com/watch?v=c3XBLOouM-w">
+    <div id="introScreen" class="intro-screen">
+        <div class="intro-screen__backdrop"></div>
+        <div class="intro-card">
+            <h1 class="intro-title">Make a wish</h1>
+            <p id="introHint" class="intro-hint">Lia chuột nhanh ngang qua ngọn lửa 3 lần để thổi tắt nến.</p>
+
+            <div class="candle-stage" aria-hidden="true">
+                <div class="candle">
+                    <div id="candleFlame" class="candle-flame flame-large"></div>
+                    <div id="candleSmoke" class="candle-smoke"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id=c></canvas>
+    <button id="musicToggleBtn" class="music-toggle" type="button" aria-label="Bật hoặc tắt nhạc nền">♪ Off</button>
+    <div id="ytMusicHost" class="yt-music-host" aria-hidden="true"></div>
+    <div class="wish-panel">
+        <button id="showWishBtn" type="button">💌</button>
+    </div>
+
+    <div id="wishModal" class="wish-modal" aria-hidden="true">
+        <div class="wish-modal__backdrop"></div>
+        <div class="wish-modal__card" role="dialog" aria-modal="true" aria-live="polite">
+            <button id="closeWishBtn" class="wish-modal__close" type="button" aria-label="Đóng lời chúc">x</button>
+            <p class="wish-modal__text">
+                Happy Birthday to someone that I loved <br>
+                Chắc hẳn hôm nay là một ngày đặc biệt đối với chị, và cả với em nữa vì đây là
+                lần đầu tiên em có cơ hội đón sinh nhật với chị. <br>
+                Em mong rằng tuổi mới sẽ mang đến cho chị nhiều niềm vui hơn, nhiều điều thú vị hơn, nhiều may mắn hơn 
+                và nhiều thật nhiều yêu thương mà chị xứng đáng có được. <br>
+                "Hy vọng những điều chị mong muốn đều sẽ đạt được và những điều mà chị đạt được sẽ là những điều tốt đẹp nhất."<br>
+                Chúc chị luôn vui vẻ, luôn bình an, luôn khoẻ mạnh, luôn hạnh phúc không chỉ mỗi ngày sinh nhật mà mỗi ngày đều như thế. <br>
+                <span class="love-line">Yêu chị nhiều lắm.</span><br> 
+                <span style="display: block; text-align: right; margin-top: 20px;">
+                    Form: Võ Quỳnh Như
+                </span>
+
+            </p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.intro-screen.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-screen__backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 231, 170, 0.12), transparent 52%), rgba(3, 8, 20, 0.75);
+  backdrop-filter: blur(10px);
+}
+
+.intro-card {
+  position: relative;
+  width: min(90vw, 460px);
+  border-radius: 0;
+  padding: 0;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.intro-title {
+  margin: 0;
+  color: #fff3d2;
+  font: 700 30px/1.1 "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  text-shadow: 0 0 18px rgba(255, 203, 132, 0.42);
+}
+
+.intro-hint {
+  margin: 10px 0 20px;
+  position: static;
+  top: auto;
+  height: auto;
+  color: #fcebc9;
+  font: 500 15px/1.5 "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  text-shadow: none;
+}
+
+.candle-stage {
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  min-height: 130px;
+  touch-action: none;
+}
+
+.candle {
+  position: relative;
+  width: 44px;
+  height: 110px;
+  transform: translateY(14px);
+}
+
+.candle-body {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 92px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f4e6c9, #fff7e3 45%, #f0dec0 100%);
+  box-shadow: inset -8px 0 12px rgba(222, 188, 132, 0.45), 0 9px 16px rgba(0, 0, 0, 0.28);
+}
+
+.candle-wick {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: #4a3b27;
+}
+
+.candle-flame {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 22px;
+  height: 32px;
+  transform: translateX(-50%);
+  border-radius: 60% 60% 55% 55%;
+  background: radial-gradient(circle at 45% 35%, #fffde4 0 18%, #ffd66d 45%, #ff9740 78%, rgba(255, 120, 50, 0.95) 100%);
+  box-shadow: 0 0 22px rgba(255, 189, 92, 0.92), 0 0 42px rgba(255, 132, 61, 0.5);
+  transform-origin: 50% 100%;
+  animation: flameFlicker 0.9s ease-in-out infinite;
+  transition: transform 0.18s ease;
+}
+
+.candle-flame.flame-large {
+  top: -16px;
+  width: 22px;
+  height: 32px;
+  box-shadow: 0 0 22px rgba(255, 189, 92, 0.92), 0 0 42px rgba(255, 132, 61, 0.5);
+}
+
+.candle-flame.flame-medium {
+  top: -13px;
+  width: 18px;
+  height: 26px;
+  box-shadow: 0 0 18px rgba(255, 189, 92, 0.78), 0 0 30px rgba(255, 132, 61, 0.42);
+}
+
+.candle-flame.flame-small {
+  top: -10px;
+  width: 13px;
+  height: 19px;
+  box-shadow: 0 0 12px rgba(255, 189, 92, 0.68), 0 0 20px rgba(255, 132, 61, 0.35);
+}
+
+.candle-flame.blowing {
+  animation-duration: 0.2s;
+  transform: translateX(-50%) skewX(-14deg) scaleY(0.95);
+}
+
+.candle-flame.wind-hit-right {
+  transform: translateX(-50%) skewX(16deg) scaleY(0.92);
+}
+
+.candle-flame.wind-hit-left {
+  transform: translateX(-50%) skewX(-16deg) scaleY(0.92);
+}
+
+.candle-flame.out {
+  animation: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.1);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.candle-smoke {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 26px;
+  height: 118px;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.candle-smoke.show {
+  animation: smokeTrailRise 2.1s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
+
+.candle-smoke.show::before,
+.candle-smoke.show::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.candle-smoke.show::before {
+  bottom: 0;
+  width: 7px;
+  height: 110px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to top,
+    rgba(222, 232, 240, 0.72) 0%,
+    rgba(222, 232, 240, 0.4) 26%,
+    rgba(222, 232, 240, 0.18) 56%,
+    rgba(214, 227, 236, 0) 100%
+  );
+  filter: blur(1.8px);
+  animation: smokeTrailCore 2.1s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
+
+.candle-smoke.show::after {
+  top: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(222, 232, 240, 0.56) 0%, rgba(222, 232, 240, 0.18) 62%, rgba(222, 232, 240, 0) 100%);
+  filter: blur(1.4px);
+  animation: smokeHeadDrift 2.1s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
+
+body.intro-active .wish-panel {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.intro-active .music-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.intro-active canvas {
+  filter: blur(5px);
+}
+
+.wish-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(90vw, 520px);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.music-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 25;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: 700 13px/1 "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  color: #fdf2d8;
+  background: rgba(16, 26, 52, 0.68);
+  border: 1px solid rgba(255, 227, 163, 0.42);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.35s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(28, 40, 75, 0.78);
+}
+
+.music-toggle.is-on {
+  color: #122646;
+  background: linear-gradient(120deg, #ffe08a, #ffc2b5);
+}
+
+.music-toggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.yt-music-host {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  top: -9999px;
+  overflow: hidden;
+}
+
+#showWishBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font: 700 15px/1.2 "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  color: #0c1630;
+  background: linear-gradient(120deg, #ffd36a, #ff8aa6);
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#showWishBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4);
+}
+
+#showWishBtn:active {
+  transform: translateY(0);
+}
+
+.wish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.wish-modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.wish-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 12, 26, 0.48);
+  backdrop-filter: blur(8px);
+}
+
+.wish-modal__card {
+  position: relative;
+  width: min(90vw, 600px);
+  padding: 28px 24px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 240, 204, 0.6);
+  background: linear-gradient(160deg, rgba(12, 23, 50, 0.94), rgba(39, 20, 59, 0.92));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.3s ease;
+}
+
+.wish-modal.show .wish-modal__card {
+  transform: translateY(0) scale(1);
+}
+
+.wish-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff6df;
+  font: 700 18px/1 "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  cursor: pointer;
+}
+
+.wish-modal__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wish-modal__text {
+  margin: 0;
+  position: static;
+  top: auto;
+  height: auto;
+  color: #fff6df;
+  font-family: "Be Vietnam Pro", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.85;
+  text-align: center;
+}
+
+.love-line {
+  color: #82d89a;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: normal;
+  text-shadow: 0 0 10px rgba(130, 216, 154, 0.45);
+}
+
+@media (max-width: 600px) {
+  .intro-card {
+    width: min(92vw, 380px);
+    padding: 0;
+  }
+
+  .intro-title {
+    font-size: 24px;
+  }
+
+  .intro-hint {
+    font-size: 13px;
+  }
+
+  .wish-panel {
+    bottom: 24px;
+  }
+
+  #showWishBtn {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .wish-modal__card {
+    padding: 24px 16px 18px;
+  }
+
+  .wish-modal__text {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .love-line {
+    font-size: 15px;
+  }
+}
+
+p {
+  margin: 0 0;
+  position: absolute;
+  font: 16px Verdana;
+  color: #eee;
+  height: 25px;
+  top: calc( 100vh - 30px );
+  text-shadow: 0 0 2px white;
+}
+p a {
+  text-decoration: none;
+  color: #aaa;
+}
+span {
+  font-size: 11px;
+}
+p > a:first-of-type {
+  font-size: 20px;
+}
+body {
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0f3a 50%, #0d1a2e 100%);
+  animation: bgShift 15s ease-in-out infinite;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 20, 147, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(65, 105, 225, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(50, 205, 50, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  animation: glowShift 10s ease-in-out infinite;
+}
+
+@keyframes bgShift {
+  0%, 100% {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a0f3a 50%, #0d1a2e 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, #1a0f3a 0%, #0d2a4a 50%, #1a1a3a 100%);
+  }
+}
+
+@keyframes glowShift {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scaleY(1);
+  }
+  50% {
+    transform: translateX(-50%) scaleY(1.12) scaleX(0.94);
+  }
+}
+
+@keyframes smokeTrailRise {
+  0% {
+    opacity: 0.12;
+    transform: translateX(-50%) translateY(6px) scaleY(0.65) scaleX(0.9);
+  }
+  24% {
+    opacity: 0.78;
+    transform: translateX(calc(-50% + 2px)) translateY(-16px) scaleY(0.95) scaleX(1.02);
+  }
+  62% {
+    opacity: 0.5;
+    transform: translateX(calc(-50% - 3px)) translateY(-46px) scaleY(1.05) scaleX(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(-50% + 5px)) translateY(-88px) scaleY(1.2) scaleX(1.12);
+  }
+}
+
+@keyframes smokeTrailCore {
+  0% {
+    transform: translateX(-50%) scaleY(0.28);
+    opacity: 0.76;
+  }
+  45% {
+    transform: translateX(calc(-50% + 2px)) scaleY(0.96);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(calc(-50% - 1px)) scaleY(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes smokeHeadDrift {
+  0% {
+    transform: translateX(-50%) translateY(12px) scale(0.68);
+    opacity: 0.62;
+  }
+  52% {
+    transform: translateX(calc(-50% + 6px)) translateY(-30px) scale(1.08);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translateX(calc(-50% - 4px)) translateY(-70px) scale(1.3);
+    opacity: 0;
+  }
+}
